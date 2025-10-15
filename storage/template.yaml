@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://github.com/backstage/backstage/blob/master/packages/plugin-scaffolder-backend/src/schema/template.schema.json
+
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: azure-storage-template
+  title: Azure Storage Infrastructure Template
+  description: Provisions an Azure Resource Group, Storage Account, and Container using Terraform
+spec:
+  owner: sre-team
+  type: infrastructure
+  parameters:
+    - title: Azure Configuration
+      required:
+        - resource_group_name
+        - storage_account_name
+      properties:
+        resource_group_name:
+          type: string
+          title: Resource Group Name
+        resource_group_tag:
+          type: string
+          title: Resource Group Tag
+          default: SRE
+        storage_account_name:
+          type: string
+          title: Storage Account Name
+        account_replication_type:
+          type: string
+          title: Account Replication Type
+          default: LRS
+          enum:
+            - LRS
+            - GRS
+        access_tier:
+          type: string
+          title: Access Tier
+          default: Hot
+          enum:
+            - Hot
+            - Cool
+        storage_account_tag:
+          type: string
+          title: Storage Account Tag
+          default: SRE
+        container_name:
+          type: string
+          title: Container Name
+        container_type:
+          type: string
+          title: Container Type
+          default: private
+          enum:
+            - private
+            - blob
+
+  steps:
+    - id: fetch
+      name: Fetch Template
+      action: fetch:template
+      input:
+        url: ./storage
+
+    - id: template-vars
+      name: Render Terraform tfvars
+      action: template:file
+      input:
+        path: terraform.tfvars.tpl
+        outputPath: terraform.tfvars
+
+  output:
+    links:
+      - title: View Scaffolded Project
+        url: ./storage

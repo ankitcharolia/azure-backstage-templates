@@ -1,0 +1,8 @@
+resource_group_name             = "${{ parameters.resource_group_name }}"
+resource_group_tag              = "${{ parameters.resource_group_tag }}"
+storage_account_name            = "${{ parameters.storage_account_name }}"
+account_replication_type        = "${{ parameters.account_replication_type }}"
+access_tier                     = "${{ parameters.access_tier }}"
+storage_account_tag             = "${{ parameters.storage_account_tag }}"
+container_name                  = "${{ parameters.container_name }}"
+container_type                  = "${{ parameters.container_type }}"

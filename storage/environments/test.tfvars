@@ -1,0 +1,8 @@
+resource_group_name             = "sre-challenge-flaschenpost"
+resource_group_tag              = "SRE"
+storage_account_name            = "srechallengeflaschenpost"
+account_replication_type        = "LRS"
+access_tier                     = "Hot"
+storage_account_tag             = "SRE"
+container_name                  = "sre"
+container_type                  = "private"
